@@ -17,7 +17,7 @@ function Pill() {
 
 function MiniMap() {
   return (
-    <div className="pn st-map p-3" aria-hidden="true">
+    <div className="pn st-map p-2.5" aria-hidden="true">
       <svg viewBox="0 0 200 120" className="w-full block rounded-xl bg-[#EAF1FB]">
         <g stroke="#C4CAD6" strokeWidth="5" strokeLinecap="round" fill="none"><path d="M0 60H200M70 0V120M142 0V120" /></g>
         <g fill="#fff" stroke="#DDE4EE">
@@ -105,8 +105,8 @@ function RotChart() {
 export default function HeroStage({ image }) {
   return (
     <div className="stage rv" style={{ "--d": ".15s" }}>
-      <div className="relative aspect-[4/4.4] rounded-[30px] overflow-hidden shadow-soft bg-gradient-to-br from-sage/50 via-cream to-lapis/40">
-        <img src={image} alt="" className="kb absolute inset-0 w-full h-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
+      <div className="stage-ph rounded-[30px] overflow-hidden shadow-soft bg-gradient-to-br from-sage/50 via-cream to-lapis/40">
+        <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
       </div>
       <Pill />
       <MiniMap />

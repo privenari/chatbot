@@ -134,7 +134,7 @@ export default function ParkingReservationModule() {
     <section id="espacios" className="sec relative !pt-0 !pb-[clamp(48px,6vw,88px)]">
       <div className="hero">
         <div className="wrap-h hero-grid">
-          <div>
+          <div className="hero-text">
             <span className="kicker rv">Estacionamientos en tiempo real</span>
             <h1 className="rvw mt-5">
               <Words text="Mira qué plazas están libres." />
@@ -153,11 +153,11 @@ export default function ParkingReservationModule() {
                 <Icon name="wa" size={20} className="text-sage" /> Escríbenos por WhatsApp
               </a>
             </div>
-            <p className="rv mt-5 flex items-center gap-2 text-sm text-mute" style={{ "--d": ".4s" }}>
+          </div>
+          <p className="hero-note rv flex items-center gap-2 text-sm text-mute" style={{ "--d": ".4s" }}>
               <Icon name="check" size={18} className="text-lapis shrink-0" />
               Siempre un lugar para ti: confirmación inmediata en el chat.
             </p>
-          </div>
           <HeroStage image={HERO_IMG} />
         </div>
       </div>

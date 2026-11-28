@@ -207,15 +207,25 @@
 .hero::before { width: 1000px; height: 1000px; top: -420px; right: -360px; background: radial-gradient(circle, rgba(42, 92, 154, 0.28), transparent 68%); }
 .hero::after { width: 800px; height: 800px; bottom: -380px; left: -300px; background: radial-gradient(circle, rgba(111, 164, 224, 0.24), transparent 68%); }
 .hero > * { position: relative; z-index: 1; }
-.hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center; }
-@media (max-width: 899px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
-.stage { position: relative; }
+.hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(20px, 2.4vw, 36px); align-items: stretch; }
+.hero-grid h1 { text-wrap: wrap; }
+.hero-text { grid-column: 1; grid-row: 1; align-self: center; }
+.hero-note { grid-column: 1; grid-row: 2; }
+/* .stage es el ancla (position: relative); la foto deja una "calle" de 44px a la izquierda y abajo */
+.stage { position: relative; grid-column: 2; grid-row: 1; min-height: 520px; }
+.stage-ph { position: absolute; inset: 0 0 44px 44px; }
 .st-pill, .st-map { display: none; position: absolute; z-index: 2; }
 .st-chart { position: relative; z-index: 2; margin: -48px 14px 0; }
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-text, .hero-note, .stage { grid-column: 1; grid-row: auto; }
+  .stage { min-height: 0; }
+  .stage-ph { position: relative; inset: auto; aspect-ratio: 4 / 4.4; }
+}
 @media (min-width: 560px) {
-  .st-pill { display: flex; right: -16px; top: 14%; }
-  .st-map { display: block; left: -16px; top: 7%; width: 230px; }
-  .st-chart { position: absolute; left: -16px; bottom: 6%; margin: 0; width: 290px; }
+  .st-pill { display: flex; right: -12px; top: 47%; }
+  .st-map { display: block; right: -12px; bottom: 2%; width: 190px; }
+  .st-chart { position: absolute; left: 0; bottom: 0; margin: 0; width: 290px; }
 }
 .chk { animation: chk 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s backwards; }
 .halo { animation: halo 2s ease-in-out infinite; }
