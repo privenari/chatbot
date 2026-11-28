@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Icon } from "./Icon";
+import BrandStrip from "./BrandStrip";
 
 // Fotos de ejemplo (Unsplash, sin verificar): reemplázalas por fotos propias. Si no cargan, se ve el color de la tarjeta.
 const IMG = {
@@ -7,7 +8,6 @@ const IMG = {
   live: "https://images.unsplash.com/photo-1573348722427-f1d6819fdf98?auto=format&fit=crop&w=1200&q=70",
   gps: "https://images.unsplash.com/photo-1470224114660-3f6686c562eb?auto=format&fit=crop&w=1400&q=70",
 };
-const ALSO = ["Reservas recurrentes", "Pases mensuales", "Plazas con carga eléctrica", "Acceso preferencial", "Reservas para empresas", "Aviso de fin de horario"];
 
 /* ---------- Widgets de vidrio (.wd) ---------- */
 /* Ciclo de 6 s: burbuja del usuario (grafito) → "escribiendo…" → respuesta (lavanda) */
@@ -149,10 +149,7 @@ export default function Services({ spaces }) {
         </div>
       </div>
 
-      <div className="also">
-        <span className="rv text-sm font-semibold text-mute">También hacemos</span>
-        {ALSO.map((t, i) => <span key={t} className="chip2 rv" style={{ "--d": `${i * 0.12}s` }}>{t}</span>)}
-      </div>
+      <BrandStrip />
     </>
   );
 }
