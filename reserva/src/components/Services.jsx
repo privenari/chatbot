@@ -3,12 +3,28 @@ import { Icon } from "./Icon";
 
 // Fotos de ejemplo (Unsplash, sin verificar): reemplázalas por fotos propias. Si no cargan, se ve el color de la tarjeta.
 const IMG = {
+  chat: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1400&q=70",
   live: "https://images.unsplash.com/photo-1573348722427-f1d6819fdf98?auto=format&fit=crop&w=1200&q=70",
   gps: "https://images.unsplash.com/photo-1470224114660-3f6686c562eb?auto=format&fit=crop&w=1400&q=70",
 };
 const ALSO = ["Reservas recurrentes", "Pases mensuales", "Plazas con carga eléctrica", "Acceso preferencial", "Reservas para empresas", "Aviso de fin de horario"];
 
 /* ---------- Widgets de vidrio (.wd) ---------- */
+/* Ciclo de 6 s: burbuja del usuario (grafito) → "escribiendo…" → respuesta (lavanda) */
+function ChatWidget() {
+  return (
+    <div className="grid gap-2 text-[12.5px] leading-snug">
+      <p className="cb cb-u justify-self-end max-w-[85%] bg-ink text-white rounded-2xl rounded-br-none px-3 py-2">¿Hay plazas mañana a las 10:00?</p>
+      <div className="grid">
+        <span className="cb cb-t typing [grid-area:1/1] justify-self-start inline-flex gap-1 bg-[#E4DEF7] rounded-2xl rounded-bl-none px-3 py-2.5">
+          {[0, 1, 2].map((k) => <i key={k} style={{ "--k": k }} />)}
+        </span>
+        <p className="cb cb-a [grid-area:1/1] justify-self-start max-w-[85%] bg-[#E4DEF7] text-ink rounded-2xl rounded-bl-none px-3 py-2">Sí, la A-03 está libre. ¿La reservo?</p>
+      </div>
+    </div>
+  );
+}
+
 function GateWidget() {
   return (
     <>
@@ -30,33 +46,37 @@ function LiveWidget({ spaces }) {
     spaces.forEach((s) => { z[s.zona] ??= { free: 0, total: 0 }; z[s.zona].total++; s.disponible && z[s.zona].free++; });
     return Object.entries(z).slice(0, 2);
   }, [spaces]);
+  const slots = spaces.length ? spaces.slice(0, 12) : Array.from({ length: 12 });
   return (
-    <>
-      <div className="flex items-center justify-between text-sm font-semibold">
-        <span>Sensores en vivo</span>
+    <div className="grid gap-3">
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-2 text-[13px] font-semibold"><i className="pulse-dot w-2 h-2 rounded-full bg-sage inline-block" />Sensores en vivo</span>
         <span className="sig flex items-end gap-1">{[0, 1, 2, 3].map((k) => <i key={k} style={{ "--k": k }} />)}</span>
       </div>
       <div>
-        <div className="grid grid-cols-[repeat(12,minmax(0,1fr))] gap-1.5">
-          {spaces.slice(0, 24).map((s, i) => <i key={s.id} className={`slot ${s.disponible ? "bg-sage slot-f" : "bg-lapis/30"}`} style={{ "--k": i }} />)}
+        <div className="grid grid-cols-[repeat(12,minmax(0,1fr))] gap-1">
+          {slots.map((s, i) => (
+            <i key={s?.id ?? i} className={`slot ${!s ? "bg-lapis/10" : s.disponible ? "bg-sage slot-f" : "bg-lapis/25"}`} style={{ "--k": i, aspectRatio: "1 / 1.3" }} />
+          ))}
         </div>
-        <p className="flex gap-4 mt-2 text-[11px] font-medium text-mute">
+        <div className="flex gap-3 mt-2 text-[11px] text-mute">
           <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-sm bg-sage inline-block" />Libre</span>
-          <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-sm bg-lapis/30 inline-block" />Ocupada</span>
-        </p>
+          <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-sm bg-lapis/25 inline-block" />Ocupada</span>
+        </div>
       </div>
-      <div className="grid gap-2.5">
+      <div className="grid gap-2.5 pt-3 border-t border-line">
+        {zones.length === 0 && <p className="text-xs text-mute">Cargando zonas…</p>}
         {zones.map(([name, z]) => {
           const occ = z.total ? Math.round(((z.total - z.free) / z.total) * 100) : 0;
           return (
             <div key={name}>
-              <div className="flex justify-between text-xs mb-1"><span className="truncate pr-2">{name}</span><span className="num font-semibold" data-num>{occ}%</span></div>
-              <div className="h-2 rounded-full bg-lapis/10 overflow-hidden"><div className="h-full rounded-full bg-lapis transition-[width] duration-[1200ms]" style={{ width: `${occ}%` }} /></div>
+              <div className="flex justify-between text-xs mb-1"><span className="truncate pr-2 font-medium">{name}</span><span className="num font-semibold" data-num>{occ}%</span></div>
+              <div className="h-1.5 rounded-full bg-lapis/10 overflow-hidden"><div className="h-full rounded-full bg-lapis transition-[width] duration-[1200ms]" style={{ width: `${occ}%`, transitionTimingFunction: "var(--ease)" }} /></div>
             </div>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -93,7 +113,7 @@ function GateScene() {
 }
 
 /* ---------- Tarjeta: imagen + widget, encabezado (chip, nombre, etiqueta) y solución ---------- */
-function Card({ wide, rev, full, color, strong, icon, name, tag = "Ya en operación", sol, img, scene, widget, delay = 0 }) {
+function Card({ wide, rev, full, lg, color, strong, icon, name, tag = "Ya en operación", sol, img, scene, widget, delay = 0 }) {
   return (
     <article className={`svc card rv ${wide ? "h" : ""} ${rev ? "rev" : ""}`} style={{ "--c": color, "--cx": strong, "--d": `${delay}s` }}>
       <div className="svc-media">
@@ -101,7 +121,7 @@ function Card({ wide, rev, full, color, strong, icon, name, tag = "Ya en operaci
           {img && <img src={img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />}
           {scene}
         </div>
-        <div className={`wd pn ${full ? "wd-full" : ""}`} aria-hidden="true">{widget}</div>
+        <div className={`wd pn ${full ? "wd-full" : ""} ${lg ? "wd-lg" : ""}`} aria-hidden="true">{widget}</div>
       </div>
       <div className="svc-body">
         <div className="svc-head">
@@ -120,11 +140,11 @@ export default function Services({ spaces }) {
     <>
       <div className="svc-stack">
         <div className="svc-row">
-          <Card color="#E4DEF7" strong="#5B4BB5" icon="pin" name="Ruta hasta tu plaza" img={IMG.gps} widget={<GpsWidget />}
-            sol="Al confirmar la reserva, el mapa te guía por la calle y la rampa hasta la plaza asignada." />
+          <Card color="#CFE0F5" strong="#2A5C9A" icon="chat" name="Asistente con IA" img={IMG.chat} widget={<ChatWidget />}
+            sol="Escribe el día y la hora que necesitas. El asistente revisa la disponibilidad, confirma tu plaza y cancela la reserva si cambias de planes." />
           <Card color="#D6E4D4" strong="#4D6B57" icon="scan" name="Acceso sin ticket" scene={<GateScene />} widget={<GateWidget />} delay={0.1}
             sol="La cámara lee tu patente al llegar y la barrera se abre sola. No hay ticket que perder ni fila en la entrada." />
-          <Card full color="#FFE2D0" strong="#B8582B" icon="signal" name="Ocupación en vivo" img={IMG.live} widget={<LiveWidget spaces={spaces} />} delay={0.2}
+          <Card lg color="#FFE2D0" strong="#B8582B" icon="signal" name="Ocupación en vivo" img={IMG.live} widget={<LiveWidget spaces={spaces} />} delay={0.2}
             sol="Los sensores actualizan cada plaza en tiempo real. Ves qué zonas están libres antes de salir de casa." />
         </div>
       </div>

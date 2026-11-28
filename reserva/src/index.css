@@ -314,3 +314,6 @@
 
 /* Widget que ocupa toda la imagen, dejando ver la foto detrás */
 .wd-full { inset: 0; width: auto; padding: 20px; border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); display: flex; flex-direction: column; justify-content: space-between; }
+
+.wd-lg { width: min(280px, 84%); }
+.svc-row .svc-media { min-height: 300px; }
