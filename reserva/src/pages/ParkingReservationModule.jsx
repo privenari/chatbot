@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import ParkingGrid from "../components/ParkingGrid";
 import ParkingChatPanel from "../components/ParkingChatPanel";
 import HeroStage from "../components/HeroStage";
+import Testimonials from "../components/Testimonials";
 import { Icon } from "../components/Icon";
 import { Words, useCountUp } from "../components/Reveal";
 import { fetchParkingSpaces } from "../services/parkingApi";
@@ -162,7 +163,9 @@ export default function ParkingReservationModule() {
         </div>
       </div>
 
-      <div className="wrap relative">
+      <Testimonials />
+
+      <div className="wrap relative pt-[clamp(40px,5vw,72px)]">
         {error && (
           <div role="alert" className="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700">{error}</div>
         )}

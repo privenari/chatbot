@@ -17,23 +17,23 @@ function Pill() {
 
 function MiniMap() {
   return (
-    <div className="pn st-map p-2.5" aria-hidden="true">
-      <svg viewBox="0 0 200 120" className="w-full block rounded-xl bg-[#EAF1FB]">
-        <g stroke="#C4CAD6" strokeWidth="5" strokeLinecap="round" fill="none"><path d="M0 60H200M70 0V120M142 0V120" /></g>
+    <div className="pn st-map p-4" aria-hidden="true">
+      <div className="flex items-center gap-2 mb-2 text-xs font-semibold">
+        <i className="halo w-2 h-2 rounded-full bg-lapis inline-block" /> Ruta a tu plaza
+      </div>
+      <svg viewBox="0 0 240 110" className="w-full block rounded-xl bg-[#EAF1FB]">
+        <path d="M0 55H240M84 0V110M168 0V110" stroke="#C4CAD6" strokeWidth="5" strokeLinecap="round" fill="none" />
         <g fill="#fff" stroke="#DDE4EE">
-          {[[8, 8, 52], [82, 8, 52], [150, 8, 42], [8, 70, 52], [82, 70, 52], [150, 70, 42]].map(([x, y, w]) => (
-            <rect key={x + "-" + y} x={x} y={y} width={w} height="38" rx="7" />
+          {[[8, 6, 68], [92, 6, 68], [176, 6, 56], [8, 63, 68], [92, 63, 68], [176, 63, 56]].map(([x, y, w]) => (
+            <rect key={x + "-" + y} x={x} y={y} width={w} height="41" rx="8" />
           ))}
         </g>
-        <path id="route" d="M70 116V60H142V16" fill="none" stroke="#2A5C9A" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
-        <circle cx="142" cy="14" r="6" fill="#2A5C9A" /><circle cx="142" cy="14" r="2.2" fill="#fff" />
+        <path id="route" d="M84 108V55H168V16" fill="none" stroke="#2A5C9A" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
+        <circle cx="168" cy="14" r="6" fill="#2A5C9A" /><circle cx="168" cy="14" r="2.2" fill="#fff" />
         <circle r="5" fill="#2A5C9A" stroke="#fff" strokeWidth="2">
           <animateMotion dur="8s" repeatCount="indefinite"><mpath href="#route" /></animateMotion>
         </circle>
       </svg>
-      <div className="flex items-center gap-2 mt-2.5 text-xs font-medium">
-        <i className="halo w-2 h-2 rounded-full bg-lapis inline-block" /> Ruta a tu plaza
-      </div>
     </div>
   );
 }
@@ -52,7 +52,7 @@ function RotChart() {
   const line = PTS.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("");
   let cum = 0;
   return (
-    <div className="pn st-chart p-4" aria-hidden="true">
+    <div className="pn p-4" aria-hidden="true">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-semibold">{TABS[tab]}</span>
         <span className="flex gap-1">
@@ -109,8 +109,10 @@ export default function HeroStage({ image }) {
         <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
       </div>
       <Pill />
-      <MiniMap />
-      <RotChart />
+      <div className="st-dock">
+        <MiniMap />
+        <RotChart />
+      </div>
     </div>
   );
 }
