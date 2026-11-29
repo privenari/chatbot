@@ -9,7 +9,7 @@ export default {
         mute: "#5F5B56",
         indigo: { DEFAULT: "#352F8F", deep: "#1F1B5C", soft: "#B4B6F5", tint: "#DCDBF5" },
         burgundy: { DEFAULT: "#7A1F3D", bright: "#C43D62", tint: "#F4DDE4" },
-        stone: "#ECEAE6",
+        stone: { DEFAULT: "#ECEAE6", 100: "#ECEAE6" },
         line: "#DCD9D3",
       },
       fontFamily: {
