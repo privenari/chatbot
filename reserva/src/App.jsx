@@ -25,9 +25,9 @@ function Header() {
           <span className="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path fill="#fff" d="M2.5 16.5v-4c0-.9.5-1.6 1.3-1.9l2.6-1 1.7-3.1c.3-.5.8-.8 1.4-.8h5c.6 0 1.1.3 1.4.8l1.7 3.1 2.6 1c.8.3 1.3 1 1.3 1.9v4z" />
-              <path fill="#2a5c9a" d="M9.3 7.1h5.4l1.4 2.7H7.9z" />
-              <circle cx="7" cy="17" r="2.3" fill="#14335a" stroke="#fff" strokeWidth="1.4" />
-              <circle cx="17" cy="17" r="2.3" fill="#14335a" stroke="#fff" strokeWidth="1.4" />
+              <path fill="#2F2E7D" d="M9.3 7.1h5.4l1.4 2.7H7.9z" />
+              <circle cx="7" cy="17" r="2.3" fill="#1B1A4E" stroke="#fff" strokeWidth="1.4" />
+              <circle cx="17" cy="17" r="2.3" fill="#1B1A4E" stroke="#fff" strokeWidth="1.4" />
             </svg>
           </span>
           <span className="logo-text">Privenari Park</span>
@@ -36,7 +36,7 @@ function Header() {
           <a href="#espacios" className="lnk">Espacios</a>
           <a href="#contacto" className="lnk">Contacto</a>
         </nav>
-        <button type="button" className="btn btn-lapis btn-sm hdr-cta"
+        <button type="button" className="btn btn-indigo btn-sm hdr-cta"
           onClick={() => window.dispatchEvent(new Event("open-chat"))}>
           Reservar plaza <Icon name="arrow" size={18} />
         </button>
@@ -55,9 +55,9 @@ function Contact() {
   return (
     <section id="contacto" className="sec">
       <div className="wrap">
-        <div className="lapis-hero on-dark relative overflow-hidden text-white rounded-[36px] p-[clamp(28px,5vw,64px)] grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
+        <div className="indigo-hero on-dark relative overflow-hidden text-white rounded-[36px] p-[clamp(28px,5vw,64px)] grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
           <div>
-            <span className="kicker rv !text-[#BFD8C6]">Contacto</span>
+            <span className="kicker rv !text-[#B7B9F0]">Contacto</span>
             <h2 className="rvw mt-4 !text-white">
               <Words text="¿Necesitas un plan mensual?" />
               <br />
@@ -66,7 +66,7 @@ function Contact() {
             <ul className="mt-8 grid gap-3">
               {items.map(({ icon: I, label, value }, i) => (
                 <li key={label} className="rv glass text-ink !rounded-2xl flex items-center gap-3 px-4 py-3" style={{ "--d": `${i * 90}ms` }}>
-                  <span className="w-9 h-9 rounded-full bg-white grid place-items-center text-lapis"><I className="w-4 h-4" /></span>
+                  <span className="w-9 h-9 rounded-full bg-white grid place-items-center text-indigo"><I className="w-4 h-4" /></span>
                   <span className="text-sm"><span className="block text-mute">{label}</span><span className="font-semibold">{value}</span></span>
                 </li>
               ))}
@@ -79,7 +79,7 @@ function Contact() {
           >
             {sent ? (
               <div className="py-10 text-center">
-                <span className="mx-auto w-12 h-12 rounded-full bg-sage text-white grid place-items-center"
+                <span className="mx-auto w-12 h-12 rounded-full bg-indigo text-white grid place-items-center"
                   style={{ animation: "pop .6s cubic-bezier(.3,1.6,.5,1) both" }}><Check className="w-6 h-6" /></span>
                 <h3 className="mt-4">Mensaje enviado</h3>
                 <p className="text-mute text-sm mt-1">Te escribiremos al correo indicado.</p>
@@ -109,7 +109,7 @@ export default function App() {
         <ParkingReservationModule />
         <Contact />
       </main>
-      <footer className="bg-[#0F2540] text-white/70 py-10 text-sm">
+      <footer className="bg-[#0a1328] text-white/70 py-10 text-sm">
         <div className="wrap flex flex-wrap items-center justify-between gap-3">
           <span className="font-display font-semibold text-white">Privenari Park</span>
           <span>© {new Date().getFullYear()} Privenari Park. Todos los derechos reservados.</span>

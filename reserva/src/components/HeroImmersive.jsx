@@ -29,7 +29,7 @@ export default function HeroImmersive() {
 
       <div className="wrap-h him-in">
         <div className="on-dark">
-          <span className="kicker rv !text-[#BFD8C6]">Estacionamientos en tiempo real</span>
+          <span className="kicker rv !text-[#B7B9F0]">Estacionamientos en tiempo real</span>
           <h1 className="rvw mt-5 !text-white">
             <Words text="Mira qué plazas están libres." />
             <br />
@@ -44,11 +44,11 @@ export default function HeroImmersive() {
             </button>
             {/* Reemplaza el número por el WhatsApp real del recinto */}
             <a className="btn btn-ghost" href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer">
-              <Icon name="wa" size={20} className="text-sage" /> Escríbenos por WhatsApp
+              <Icon name="wa" size={20} className="text-indigo" /> Escríbenos por WhatsApp
             </a>
           </div>
           <p className="rv mt-5 flex items-center gap-2 text-sm text-white/70" style={{ "--d": ".4s" }}>
-            <Icon name="check" size={18} className="text-[#9CC4F5] shrink-0" />
+            <Icon name="check" size={18} className="text-[#B7B9F0] shrink-0" />
             Siempre un lugar para ti: confirmación inmediata en el chat.
           </p>
         </div>

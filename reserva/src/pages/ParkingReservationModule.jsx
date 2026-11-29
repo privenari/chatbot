@@ -57,7 +57,7 @@ export default function ParkingReservationModule() {
           lead="Cambia la fecha o el horario y la ocupación se actualiza. Reserva con un clic sobre la plaza o escríbele al asistente."
         />
         {error && (
-          <div role="alert" className="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700">{error}</div>
+          <div role="alert" className="mb-8 p-4 rounded-2xl bg-burgundy/10 border border-burgundy/30 text-sm text-burgundy-dark">{error}</div>
         )}
         <Services spaces={spaces} />
 

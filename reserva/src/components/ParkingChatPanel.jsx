@@ -74,7 +74,7 @@ export default function ParkingChatPanel({ externalDraft, onClearDraft, onBookin
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Abrir asistente de reservas"
-        className="ring-fab chat-pop press fixed z-50 right-5 bottom-5 sm:right-8 sm:bottom-8 w-14 h-14 rounded-full bg-ink text-white grid place-items-center shadow-soft hover:bg-lapis transition"
+        className="ring-fab chat-pop press fixed z-50 right-5 bottom-5 sm:right-8 sm:bottom-8 w-14 h-14 rounded-full bg-ink text-white grid place-items-center shadow-soft hover:bg-indigo transition"
       >
         <MessageCircle className="w-6 h-6" />
       </button>
@@ -88,13 +88,13 @@ export default function ParkingChatPanel({ externalDraft, onClearDraft, onBookin
       className={`${closing ? "chat-out" : "chat-pop"} fixed z-50 right-3 bottom-3 sm:right-8 sm:bottom-8 w-[calc(100vw-1.5rem)] sm:w-[400px] h-[min(620px,calc(100vh-1.5rem))] bg-white border border-line rounded-[30px] shadow-soft flex flex-col overflow-hidden`}
     >
       {/* Cabecera */}
-      <div className="lapis-hero px-5 py-4 text-white flex items-center justify-between">
+      <div className="indigo-hero px-5 py-4 text-white flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-lapis grid place-items-center"><Bot className="w-5 h-5" /></div>
+          <div className="w-9 h-9 rounded-full bg-indigo grid place-items-center"><Bot className="w-5 h-5" /></div>
           <div>
             <h2 className="!text-[15px] !leading-tight !tracking-normal !text-white !font-semibold">Asistente de reservas</h2>
-            <span className="text-xs text-emerald-300 flex items-center gap-1.5">
-              <i className="pulse-dot w-1.5 h-1.5 rounded-full bg-emerald-300 inline-block" /> En línea
+            <span className="text-xs text-indigo-light flex items-center gap-1.5">
+              <i className="pulse-dot w-1.5 h-1.5 rounded-full bg-indigo-light inline-block" /> En línea
             </span>
           </div>
         </div>
@@ -107,17 +107,17 @@ export default function ParkingChatPanel({ externalDraft, onClearDraft, onBookin
       </div>
 
       {/* Mensajes: texto alineado a la izquierda, con hora */}
-      <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-cream/50">
+      <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-stone-100/50">
         {messages.map((msg) => {
           const mine = msg.role === "user";
           return (
             <div key={msg.id} className={`msg-in flex items-start gap-2.5 ${mine ? "flex-row-reverse" : ""}`}>
-              <div className={`w-7 h-7 rounded-full grid place-items-center shrink-0 mt-0.5 ${mine ? "bg-lapis text-white" : "bg-white border border-line text-ink"}`}>
+              <div className={`w-7 h-7 rounded-full grid place-items-center shrink-0 mt-0.5 ${mine ? "bg-indigo text-white" : "bg-white border border-line text-ink"}`}>
                 {mine ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
               </div>
               <div className={`max-w-[82%] flex flex-col ${mine ? "items-end" : "items-start"}`}>
                 <div className={`rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-line leading-relaxed text-left ${
-                  mine ? "bg-lapis text-white rounded-tr-md" : "bg-white text-ink border border-line rounded-tl-md"}`}>
+                  mine ? "bg-indigo text-white rounded-tr-md" : "bg-white text-ink border border-line rounded-tl-md"}`}>
                   {msg.text}
                 </div>
                 <span className="num text-[11px] text-mute mt-1 px-1" data-num>{msg.time}</span>
@@ -140,8 +140,8 @@ export default function ParkingChatPanel({ externalDraft, onClearDraft, onBookin
       <div className="px-3 py-2 border-t border-line bg-white flex gap-1.5 overflow-x-auto">
         {QUICK_PROMPTS.map((p) => (
           <button key={p} type="button" disabled={isSending} onClick={() => handleSend(p)}
-            className="shrink-0 inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full bg-white hover:bg-cream text-ink border border-line transition disabled:opacity-50">
-            <Sparkles className="w-3 h-3 text-lapis" /> {p}
+            className="shrink-0 inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full bg-white hover:bg-stone-100 text-ink border border-line transition disabled:opacity-50">
+            <Sparkles className="w-3 h-3 text-indigo" /> {p}
           </button>
         ))}
       </div>
@@ -159,7 +159,7 @@ export default function ParkingChatPanel({ externalDraft, onClearDraft, onBookin
           className="field !bg-white !text-ink flex-1 !rounded-full !px-4"
         />
         <button type="submit" disabled={isSending || !input.trim()} aria-label="Enviar mensaje"
-          className="w-11 h-11 rounded-full bg-ink text-white grid place-items-center hover:bg-lapis transition disabled:opacity-40">
+          className="w-11 h-11 rounded-full bg-ink text-white grid place-items-center hover:bg-indigo transition disabled:opacity-40">
           <Send className="w-4 h-4" />
         </button>
       </form>
