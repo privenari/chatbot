@@ -2,17 +2,11 @@
 import { useState, useEffect, useCallback } from "react";
 import ParkingGrid from "../components/ParkingGrid";
 import ParkingChatPanel from "../components/ParkingChatPanel";
-import HeroStage from "../components/HeroStage";
+import HeroImmersive from "../components/HeroImmersive";
 import Testimonials from "../components/Testimonials";
 import SectionHeader from "../components/SectionHeader";
-import { Icon } from "../components/Icon";
-import { Words } from "../components/Reveal";
 import Services from "../components/Services";
 import { fetchParkingSpaces } from "../services/parkingApi";
-
-// Reemplaza por una fotografía propia del recinto (se muestra sobre un degradado de respaldo).
-const HERO_IMG =
-  "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1600&q=70";
 
 function getTodayLocal() {
   const now = new Date();
@@ -52,35 +46,7 @@ export default function ParkingReservationModule() {
 
   return (
     <section id="espacios" className="sec relative !pt-0 !pb-[clamp(48px,6vw,88px)]">
-      <div className="hero">
-        <div className="wrap-h hero-grid">
-          <div className="hero-text">
-            <span className="kicker rv">Estacionamientos en tiempo real</span>
-            <h1 className="rvw mt-5">
-              <Words text="Mira qué plazas están libres." />
-              <br />
-              <Words className="mel" start={5} text="Resérvalas con el asistente." />
-            </h1>
-            <p className="lead rv mt-6" style={{ "--d": ".15s" }}>
-              Elige fecha y horario, revisa la ocupación de cada zona y confirma tu plaza en una sola conversación.
-            </p>
-            <div className="rv mt-8 flex flex-wrap gap-3" style={{ "--d": ".3s" }}>
-              <button type="button" className="btn btn-primary" onClick={() => window.dispatchEvent(new Event("open-chat"))}>
-                Reservar plaza <Icon name="arrow" size={20} />
-              </button>
-              {/* Reemplaza el número por el WhatsApp real del recinto */}
-              <a className="btn btn-ghost" href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer">
-                <Icon name="wa" size={20} className="text-sage" /> Escríbenos por WhatsApp
-              </a>
-            </div>
-          </div>
-          <p className="hero-note rv flex items-center gap-2 text-sm text-mute" style={{ "--d": ".4s" }}>
-              <Icon name="check" size={18} className="text-lapis shrink-0" />
-              Siempre un lugar para ti: confirmación inmediata en el chat.
-            </p>
-          <HeroStage image={HERO_IMG} />
-        </div>
-      </div>
+      <HeroImmersive />
 
       <Testimonials />
 
