@@ -334,3 +334,10 @@
   .brands-row { flex-wrap: wrap; justify-content: center; gap: 24px 40px; padding-right: 0; }
   .brands-row[aria-hidden] { display: none; }
 }
+
+/* ---------- Plazas: detalles ---------- */
+.shimmer { background: linear-gradient(90deg, #efece4 25%, #f8f6f0 50%, #efece4 75%); background-size: 200% 100%; animation: shim 1.4s linear infinite; }
+.spot-busy { background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(27, 29, 36, 0.035) 8px 16px); }
+.refresh svg { transition: transform 0.5s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .refresh:not(:disabled):hover svg { transform: rotate(180deg); } }
+@keyframes shim { to { background-position: -200% 0; } }
