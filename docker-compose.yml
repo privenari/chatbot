@@ -51,7 +51,12 @@ services:
     restart: always
     ports:
       - "80:80"
-      - "8080:8080"
+      - "443:443"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./nginx_config/default.conf:/etc/nginx/conf.d/default.conf
+      # Mapeamos la carpeta de certificados para que Nginx pueda leer lo que genera Certbot
+      - ./nginx_config/certs:/etc/letsencrypt
     networks:
       - chatbot_net
     depends_on:
@@ -77,6 +82,16 @@ services:
     restart: always
     volumes:
       - ollama_data:/root/.ollama
+    networks:
+      - chatbot_net
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: privenari_certbot
+    volumes:
+      # Mapeamos a la misma carpeta que Nginx para compartir los archivos
+      - ./nginx_config/certs:/etc/letsencrypt
+      - ./nginx_config/cerbot_logs:/var/log/letsencrypt
     networks:
       - chatbot_net
 
