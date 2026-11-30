@@ -376,3 +376,48 @@
 /* Botón principal sobre el hero oscuro: un tono más claro de burdeos y un borde fino para que se separe del fondo */
 .him .btn-primary { background: #8f2748; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
 .him .btn-primary:hover { background: #a3305a; }
+
+/* Hero: el botón secundario conserva siempre el fondo blanco y el texto oscuro (también en hover, foco y pulsado) */
+.him .btn-ghost,
+.him .btn-ghost:hover,
+.him .btn-ghost:focus-visible,
+.him .btn-ghost:active { background-color: #fff; color: var(--ink); }
+.him .btn-ghost:hover { border-color: var(--indigo-soft); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
+
+/* ---------- Línea de tiempo (scrollytelling) ---------- */
+.tl-sec { margin-top: clamp(72px, 9vw, 128px); }
+.tl { position: relative; }
+.tl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+/* Pista de 2 px a la altura de los nodos: del centro del primer nodo hasta el borde derecho del contenedor */
+.tl-track { position: absolute; top: 27px; left: 28px; right: 0; height: 2px; border-radius: 2px; background: var(--line); }
+.tl-fill { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, var(--ink), var(--burgundy)); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.tl-dot { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--burgundy); opacity: 0; }
+.tl.done .tl-dot { opacity: 1; animation: tlrun 5s linear infinite; }
+.tl-step { opacity: 0.3; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.tl-step.in { opacity: 1; transform: none; }
+.tl-node { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--line); color: var(--mute); box-shadow: var(--shadow); transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), color 0.5s var(--ease); }
+.tl-step.in .tl-node { background: var(--c); border-color: var(--c); color: #fff; }
+.tl.done .tl-node { animation: tlpulse 5s ease-out infinite; animation-delay: calc(var(--i) * 1.25s); }
+.tl-tag { display: inline-block; margin-top: 20px; padding: 4px 12px; border-radius: 999px; background: var(--burgundy-tint); color: var(--burgundy); font-size: 13px; font-weight: 600; }
+.tl-step h3 { margin-top: 12px; }
+.tl-step p { margin-top: 8px; color: var(--mute); font-size: 16px; max-width: 34ch; }
+@keyframes tlrun { from { left: 0; } to { left: 100%; } }
+@keyframes tlrunv { from { top: 0; } to { top: 100%; } }
+@keyframes tlpulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); transform: scale(1); }
+  12% { transform: scale(1.08); }
+  30%, 100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--c) 0%, transparent); transform: scale(1); }
+}
+/* Móvil: línea de tiempo vertical (pista a la izquierda, nodos a -80px) */
+@media (max-width: 859px) {
+  .tl { padding-left: 80px; }
+  .tl-steps { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .tl-step { position: relative; min-height: 56px; }
+  .tl-node { position: absolute; left: -80px; top: 0; }
+  .tl-tag { margin-top: 0; }
+  .tl-track { top: 28px; bottom: var(--le, 100px); left: 27px; right: auto; width: 2px; height: auto; }
+  .tl-fill { background: linear-gradient(180deg, var(--ink), var(--burgundy)); transform: scaleY(var(--p, 0)); transform-origin: top; }
+  .tl-dot { top: 0; left: 0; margin: -4px 0 0 -4px; }
+  .tl.done .tl-dot { animation-name: tlrunv; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-step { opacity: 1; transform: none; } .tl-fill { transform: scaleX(1); } }

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Icon } from "./Icon";
 import BrandStrip from "./BrandStrip";
+import Timeline from "./Timeline";
 
 // Fotos de ejemplo (Unsplash, sin verificar): reemplázalas por fotos propias. Si no cargan, se ve el color de la tarjeta.
 const IMG = {
@@ -148,6 +149,8 @@ export default function Services({ spaces }) {
             sol="Los sensores actualizan cada plaza en tiempo real. Ves qué zonas están libres antes de salir de casa." />
         </div>
       </div>
+
+      <Timeline />
 
       <BrandStrip />
     </>
